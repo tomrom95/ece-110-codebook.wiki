@@ -12,7 +12,7 @@ int x = 3;
 ```
 * It's **compiled** - With MATLAB, you can execute lines one at a time, but in C, you have to write the whole program before you execute it. The program is first 'compiled' down to machine code and then it can be run
 
-#### Anatomy of a Sketch
+## Anatomy of a Sketch
 
 A **sketch** is the basic file you run, like a MATLAB .m file. Let's take a look at an example one.
 
