@@ -11,6 +11,7 @@ And, when you create a variable you have to declare the type like so:
 int x = 3;
 ```
 * It's **compiled** - With MATLAB, you can execute lines one at a time, but in C, you have to write the whole program before you execute it. The program is first 'compiled' down to machine code and then it can be run
+* It's **procedural** - Almost every statement in Arduino must exist within a function. The only things that don't have to be in a function are simple statements like declaring variables and importing libraries.
 
 ## Anatomy of a Sketch
 
@@ -83,3 +84,92 @@ In the first line, we declared the function. The first part of the line specifie
 int max = getMax(5,10);
 ```
 You can add these functions anywhere in your sketch. Since C++ is compiled, you don't have to worry about declaring a function after you use it.
+
+#### Control Statements
+
+There are a few statements that help you control the flow of your code, and they differ slightly from MATLAB. Here are the most useful ones, and you'll notice that they all use curly braces instead of just indentation or the keyword `end` to bound the statements.
+* ``if``/``else if``/``else`` - Use this to check conditions once in your code. Note that ``else if`` statements are only called if the previous conditions were true, and ``else`` is called at the end if no conditions were true.
+```c++
+if (x < 0) {
+    // x is negative
+} else if (x == 0) {
+    // x is 0
+} else {
+    // x is positive
+}
+```
+* ``for`` loop - Use this to loop over code for a fixed number of times. If you want to loop over the numbers 0 through 9 you can do:
+```c++
+for (int i = 0; i < 10; i++) {
+
+}
+```
+The first part of the parentheses declares the variable you want to loop over, the second part declares when to stop looping, and the third variable declares what to do with your variable after each loop
+* ``while`` loop - Use this to keep looping until a certain condition is met. For example, if you wanted to keep looping until pin 4 reads ``LOW`` you could do this:
+```c++
+while (digitalRead(4) != LOW) {
+    // do something
+}
+```
+This loop will only end when 4 reads LOW. But be careful, if you have a poorly written condition, your loop may never end!
+
+#### Scope
+
+An important lesson in C/C++ is scope, or where variables are allowed to live. Basically whenever you use the open curly braces, ``{``, you're starting a new scope. Everything declared before ``}`` can only be accessed in this scope. After the braces end, you can no longer see these variables. In addition, you can declare variables outside of functions that have 'global' scope, which means that they can be accessed anywhere, no matter what.
+
+Here are some examples of bad and fixed uses of scope
+
+**BAD**
+```c++
+void loop() {
+    if (digitalRead(4) == HIGH) {
+        int x = 10;
+    }
+    Serial.println(x); // THIS IS BAD
+                       // x was declared in the if statement.
+                       // trying to access it outside the if statement will cause an error
+}
+```
+**FIXED**
+```c++
+void loop() {
+    int x = 0;
+    if (digitalRead(4) == HIGH) {
+        x = 10;
+    }
+    Serial.println(x); // now that x was declared outside of the if statement
+                       // we can access it!
+}
+```
+
+**BAD**
+```c++
+void loop() {
+    int x = 10;
+    loopXTimes();
+}
+
+void loopXTimes() {
+    for (int i = 0; i < x; i++) { // BAD!!
+                                  // x was declared in a previous function. When you call a different
+                                  // function, you'll no longer have access to x
+        // do something
+    }
+}
+```
+**FIXED**
+```c++
+int x = 10;
+
+void loop() {
+    loopXTimes();
+}
+
+void loopXTimes() {
+    for (int i = 0; i < x; i++) { // Good!
+                                  // Since x was declared outside of a function, it's global
+                                  // So, we can access it anywhere.
+        // do something
+    }
+}
+```
