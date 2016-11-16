@@ -5,7 +5,7 @@ The Arduino language is actually based on C/C++. This is a low level programming
     + ``float`` - a number with decimal values like 1.345
     + ``int[]`` - an array of ``int``s like [1,2,3,4]
     + ``long`` - a really big integer (64 bits)
-    + ``bool`` - a boolean value, either ``true`` or ``false``
+    + ``boolean`` - a boolean value, either ``true`` or ``false``
 And, when you create a variable you have to declare the type like so:
 ```c++
 int x = 3;
