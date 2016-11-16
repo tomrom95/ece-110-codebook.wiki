@@ -1,4 +1,4 @@
-There's a difference between writing code and writing good code. As your sketches get longer, it will be tempting to simply copy and paste different pieces of code to reuse them. However, your code can soon become out of control and be hard to read or edit.
+There's a difference between simply writing code and writing good code. As your sketches get longer, it will be tempting to simply copy and paste different pieces of code to reuse them. However, your code can soon become out of control and be hard to read or edit.
 
 What you can do is **refactor** your code, which basically means revising it to be cleaner. Refactoring gets rid of what a lot of programmers call **code smells**, which are obvious areas of bad programming. Note that refactoring is simply a best practice. There's no real 'science' behind it. And code smells can't break your code or cause errors. However, editing complex, smelly code, can be a nuisance and cause you hours of trouble.
 
