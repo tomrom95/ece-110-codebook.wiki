@@ -57,7 +57,7 @@ void loop() {
   delay(100);
 }
 ```
-This is horrible! Let's say you want to change how long the short blink lasts. You would have to change 12 lines of code, which leaves a lot to errors.
+This is horrible! Let's say you want to change how long the short blink lasts. You would have to change 12 lines of code, which leaves a lot of room for errors.
 
 Let's fix it up a bit. The general ways to do this are to see places where your code can be condensed into either loops or functions. This way, if you need to make a change, it can happen once. Here's a good fix:
 ```c++
